@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  match /users/{uid}/{coll}/{item} {
+   allow read: if request.auth != null && request.auth.uid == uid
+     && coll in ['savewise_incomes','savewise_bills','savewise_payments','savewise_sections','savewise_meta'];
+   allow create, update: if request.auth != null && request.auth.uid == uid
+     && coll in ['savewise_incomes','savewise_bills','savewise_payments','savewise_sections','savewise_meta']
+     && request.resource.data.keys().hasOnly(['value','deletedAt','updatedAt','name']);
+  }
+ }
+}

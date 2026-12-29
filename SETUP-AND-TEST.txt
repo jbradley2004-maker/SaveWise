@@ -1,0 +1,13 @@
+SaveWise Cloud v3 - GitHub Pages
+1. BACK UP local records first. Upload all ZIP files to GitHub Pages repository root.
+2. Enable Google provider in Firebase Authentication; authorize YOURUSERNAME.github.io.
+3. Create Cloud Firestore in Production mode. Paste firestore.rules into Firestore Rules and publish.
+4. Open GitHub Pages via HTTPS. Sign in using Google. Existing local data is NOT uploaded without explicit consent.
+5. If cloud records exist, app asks before replacing local state and downloads a backup.
+6. If cloud is empty, click Upload this device's records to begin sync.
+7. Check green Synced status; offline edits are queued using IndexedDB persistent Firestore cache on supported trusted browsers.
+8. Test: create one expense on phone, verify laptop; create another on laptop, verify phone. Edit while offline then reconnect. Test deletion and Recently deleted restore.
+9. Do not edit the same record simultaneously on two devices: same-record changes remain last-write-wins.
+10. Earlier SaveWise Firebase single-document cloud data is NOT automatically migrated. Export it separately before moving to v3.
+11. The demo is local-only and must not be uploaded to real cloud records.
+12. Local/cloud data is not end-to-end encrypted; use trusted devices. Test on iOS installed PWA, where Google popups may be blocked.
