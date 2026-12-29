@@ -1,0 +1,11 @@
+SaveWise Firebase GitHub Pages setup
+1. Upload all ZIP contents to the root of your GitHub Pages repository.
+2. Firebase Console > Authentication > Sign-in method: enable Google.
+3. Authentication > Settings > Authorized domains: add YOURUSERNAME.github.io.
+4. Firestore Database: create database in production mode. In Rules paste firestore.rules and Publish.
+5. Open GitHub Pages over HTTPS, sign in with Google.
+6. Existing local data is NOT automatically uploaded. Back it up, then click Upload local records and confirm.
+7. If cloud records already exist, the app asks before replacing local records.
+8. Demo is intentionally local-only; do not upload fictional demo data.
+9. Firebase requires internet for sign-in and cloud sync. Test on each device before relying on it.
+WARNING: Cloud writes are last-write-wins; avoid editing simultaneously on two devices. Local records are not encrypted end-to-end.
